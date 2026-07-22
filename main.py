@@ -139,7 +139,7 @@ async def answer_image(request: Request):
         out = parse_json(await chat(messages, model=config.VISION_MODEL, max_tokens=1200))
         ans = normalize_answer(out.get("answer", ""))
     except Exception as e:
-        ans = str(e)
+        ans = ""
     return {"answer": str(ans)}
 # ================= Q3 + Q7: /extract =================
 @app.post("/extract")
