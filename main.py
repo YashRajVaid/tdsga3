@@ -378,10 +378,13 @@ async def answer_audio(request: Request):
         payload = {
             "contents": [{
                 "parts": [
-                    {"text": "Transcribe this audio precisely in Korean. Output ONLY the Korean transcription, nothing else."},
+                    {"text": "Transcribe this audio precisely in Korean. Output ONLY the Korean transcription, nothing else. VERY IMPORTANT: Always write numbers using Arabic numerals (e.g., 105, 150, 80) instead of Korean words."},
                     {"inlineData": {"mimeType": mime, "data": audio_b64}}
                 ]
-            }]
+            }],
+            "generationConfig": {
+                "temperature": 0.0
+            }
         }
         transcript = await gemini_transcribe(payload)
     except Exception as e:
